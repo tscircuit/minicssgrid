@@ -296,6 +296,26 @@ console.log(htmlString)
 
 This creates a `<div>` with CSS Grid styles and child elements positioned accordingly.
 
+## Benchmark (vs Yoga)
+
+Run the reproducible comparison against `yoga-layout` on equivalent simple layouts (each scenario is verified to produce identical coordinates in both engines):
+
+```bash
+bun run benchmark
+```
+
+Sample output (`2000` iterations, `100` warmup, Bun 1.4.5):
+
+| Scenario                                     | Items | minicssgrid (ops/s) | minicssgrid (us/op) | yoga-layout (ops/s) | yoga-layout (us/op) | Relative speed |
+| -------------------------------------------- | ----: | ------------------: | ------------------: | ------------------: | ------------------: | -------------: |
+| 2x2 equal grid (4 items)                     |     4 |             247,816 |                4.04 |              28,012 |               35.70 |          8.85x |
+| 3x2 grid with gap (6 items)                  |     6 |             261,866 |                3.82 |              25,499 |               39.22 |         10.27x |
+| App shell (header + sidebar + main + footer) |     4 |             272,602 |                3.67 |              43,453 |               23.01 |          6.27x |
+| 4x4 grid with gap (16 items)                 |    16 |             122,816 |                8.14 |              11,108 |               90.02 |         11.06x |
+| 10x10 grid with gap (100 items)              |   100 |              26,047 |               38.39 |               2,050 |              487.78 |         12.71x |
+
+Each iteration constructs a fresh layout tree, runs layout, extracts coordinates, and (for Yoga) frees WASM nodes via `freeRecursive()`. `minicssgrid` runs in pure TypeScript (~18 KB ESM, zero WASM boundary cost), avoiding per-node WASM allocation overhead on simple layouts.
+
 ## Development & Testing
 
 ### Running Tests

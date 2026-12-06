@@ -16,24 +16,26 @@
     "build": "tsup-node ./lib/index.ts --external react,react-dom,graphics-debug --format esm --dts",
     "format": "biome format --write .",
     "format:check": "biome format .",
+    "benchmark": "bun run benchmarks/benchmark-vs-yoga.ts",
     "build:site": "cosmos-export",
     "generate-browser-results": "bun run scripts/generate-browser-results.ts && biome format --write ./testcases"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.1.2",
     "@playwright/test": "^1.54.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
     "@types/bun": "latest",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "bun-match-svg": "^0.0.9",
     "graphics-debug": "^0.0.61",
     "playwright": "^1.54.1",
+    "react": "^18.3.1",
     "react-cosmos": "^7.0.0",
     "react-cosmos-plugin-vite": "^7.0.0",
+    "react-dom": "^18.3.1",
     "tsup": "^8.5.0",
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "yoga-layout": "^3.2.1"
   },
   "peerDependencies": {
     "typescript": "^5"
